@@ -168,6 +168,7 @@ p{margin:0 0 1em;max-width:68ch}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}
 a.card:hover{border-color:var(--ink)}
 .card-art{border-bottom:1px solid var(--line);background:var(--surface)}
+.card-art.empty{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;border-bottom:1px dashed var(--line);color:var(--ink3);font-size:.85rem}
 .card-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card-b h3{font-size:1.14rem;margin:0}
 .card-b p{font-size:.93rem;color:var(--ink2);margin:0}
@@ -729,6 +730,41 @@ window.VIDEOS = [
 
 </script>
 <script>
+/* ============================================================
+   FOTOS — onde você coloca as fotografias da biblioteca visual.
+
+   COMO ADICIONAR UMA FOTO
+   1. Suba a imagem no GitHub dentro da pasta  assets/img/  (crie a pasta se não existir).
+      Dica: use .jpg, até ~300 KB cada, nomes sem espaço nem acento (ex.: fissura-viga-01.jpg).
+   2. Acrescente uma linha na lista da manifestação desejada, abaixo.
+   3. Salve. A primeira foto vira a capa do cartão; todas aparecem na página da manifestação.
+
+   FORMATO DE CADA FOTO
+   { src: 'assets/img/nome.jpg', alt: 'descrição da imagem', caption: 'legenda', credit: 'quem fotografou' }
+   (credit é opcional)
+
+   CHAVES DISPONÍVEIS
+   Biblioteca: fissuras, eflorescencia, desplacamento, armadura-exposta, ferrugem,
+               infiltracao, deformacao, segregacao
+   Guia de fissuras (capítulo 2): use  'crack:'  + o id da ficha, ex.: 'crack:vertical'
+
+   EXEMPLO
+   fissuras: [
+     { src: 'assets/img/fissura-viga-01.jpg', alt: 'Fissura vertical no meio de uma viga', caption: 'Fissura vertical em viga de garagem.', credit: 'Acervo do projeto' }
+   ],
+   ============================================================ */
+window.PHOTOS = {
+  'fissuras': [],
+  'eflorescencia': [],
+  'desplacamento': [],
+  'armadura-exposta': [],
+  'ferrugem': [],
+  'infiltracao': [],
+  'deformacao': [],
+  'segregacao': []
+};
+</script>
+<script>
 /* Conteúdo dos capítulos. Cada capítulo tem seções; cada seção tem blocos.
    Tipos de bloco: p, ul, ol, call (k: info|warn|danger|ok|tip), fig, cmp, four, flow, cracks, levels, diy, who, gloss, lib.
    Texto aceita **negrito** e HTML simples.
@@ -1130,7 +1166,7 @@ window.FLOW = [
 </script>
 <script>
 /* Diagramas esquemáticos em SVG (todos usam as cores do tema via classes CSS).
-   Para trocar um diagrama por uma fotografia real, veja o campo "photos" em data/library.js. */
+   Para trocar um diagrama por uma fotografia real, use a lista window.PHOTOS (bloco "FOTOS" neste arquivo). */
 window.DG = (function () {
   const W = (inner, label) =>
     `<svg class="dg" viewBox="0 0 320 200" role="img" aria-label="${label}"><rect class="dg-bg" width="320" height="200"/>${inner}</svg>`;
@@ -1333,6 +1369,9 @@ window.DG = (function () {
   };
 
   const CH = window.CHAPTERS, LIB = window.LIB, CR = window.CRACKS, GL = window.GLOSSARY, DG = window.DG;
+  const PH = window.PHOTOS || {};
+  LIB.forEach(m => { if (PH[m.id] && PH[m.id].length) m.photos = (m.photos || []).concat(PH[m.id]); });
+  CR.forEach(c => { const k = 'crack:' + c.id; if (PH[k] && PH[k].length) c.photos = (c.photos || []).concat(PH[k]); });
   const VIDEOS = window.VIDEOS || [], VCATS = window.VIDEO_CATEGORIES || [];
   const SITE = 'Manual das Patologias do Concreto';
   const libById = id => LIB.find(x => x.id === id);
@@ -1387,7 +1426,7 @@ window.DG = (function () {
   }
   function libArt(m) {
     const p = m.photos && m.photos[0];
-    return p ? `<div class="card-art"><img class="ph-thumb" src="${esc(p.src)}" alt="${esc(p.alt || m.nome)}" loading="lazy"></div>` : '';
+    return p ? `<div class="card-art"><img class="ph-thumb" src="${esc(p.src)}" alt="${esc(p.alt || m.nome)}" loading="lazy"></div>` : `<div class="card-art empty" aria-hidden="true"><span>Foto em breve</span></div>`;
   }
   function libCard(m) {
     return `<a class="card" href="#manifestacao-${m.id}">${libArt(m)}<div class="card-b"><h3>${m.nome}</h3><p>${m.short}</p><span class="card-go">Entenda o que pode ser →</span></div></a>`;
@@ -1532,7 +1571,7 @@ window.DG = (function () {
     const vids = videoSlotFor(v => v.manifest === m.id, 'Vídeo sobre este assunto em preparação.');
     const photos = m.photos && m.photos.length
       ? `<div class="photos">${m.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt || m.nome)}" loading="lazy"><figcaption>${esc(p.caption || '')}${p.credit ? ' · ' + esc(p.credit) : ''}</figcaption></figure>`).join('')}</div>`
-      : '';
+      : `<div class="photoslot">Espaço reservado para fotografias reais desta manifestação.</div>`;
     const L = a => `<ul class="list">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
     return {
       title: `${m.nome} · ${SITE}`, desc: m.short + ' ' + m.significa.slice(0, 110),
