@@ -367,6 +367,7 @@ mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;p
 .photos figure{margin:0}
 .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--line)}
 .photos figcaption{font-size:.86rem;color:var(--ink2);padding-top:6px}
+.photos figcaption:empty{display:none}
 .foot{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink3);max-width:68ch}
 .crumbs{font:500 .78rem var(--f-mono);letter-spacing:.06em;margin-bottom:14px;color:var(--ink3)}
 .crumbs a{color:var(--ink2)}
@@ -754,14 +755,62 @@ window.VIDEOS = [
    ],
    ============================================================ */
 window.PHOTOS = {
-  'fissuras': [],
-  'eflorescencia': [],
-  'desplacamento': [],
-  'armadura-exposta': [],
-  'ferrugem': [],
-  'infiltracao': [],
-  'deformacao': [],
-  'segregacao': []
+  /* ---------- Biblioteca visual ---------- */
+  'fissuras': [
+    { src: 'assets/img/fissuras-01.jpg' },
+    { src: 'assets/img/fissuras-02.jpg' },
+    { src: 'assets/img/fissuras-03.jpg' },
+    { src: 'assets/img/fissuras-04.jpg' },
+    { src: 'assets/img/fissuras-05.jpg' }
+  ],
+  'eflorescencia': [
+    { src: 'assets/img/eflorescencia-01.jpg' },
+    { src: 'assets/img/eflorescencia-02.jpg' }
+  ],
+  'desplacamento': [
+    { src: 'assets/img/desplacamento-01.jpg' },
+    { src: 'assets/img/desplacamento-02.jpg' }
+  ],
+  'armadura-exposta': [
+    { src: 'assets/img/armadura-exposta-01.jpg' },
+    { src: 'assets/img/armadura-exposta-02.jpg' }
+  ],
+  'ferrugem': [
+    { src: 'assets/img/ferrugem-01.jpg' }
+  ],
+  'infiltracao': [
+    { src: 'assets/img/infiltracao-01.jpg' },
+    { src: 'assets/img/infiltracao-02.jpg' }
+  ],
+  'deformacao': [
+    { src: 'assets/img/deformacao-01.jpg' },
+    { src: 'assets/img/deformacao-02.jpg' },
+    { src: 'assets/img/deformacao-03.jpg' }
+  ],
+  'segregacao': [
+    { src: 'assets/img/segregacao-01.jpg' },
+    { src: 'assets/img/segregacao-02.jpg' }
+  ],
+
+  /* ---------- Fichas do guia de fissuras (capítulo 2) ---------- */
+  'crack:vertical': [
+    { src: 'assets/img/fissuras-02.jpg' }
+  ],
+  'crack:horizontal': [],
+  'crack:diagonal': [
+    { src: 'assets/img/fissuras-03.jpg' }
+  ],
+  'crack:encontro': [],
+  'crack:lajes': [
+    { src: 'assets/img/fissuras-01.jpg' }
+  ],
+  'crack:alvenaria': [],
+  'crack:superficial': [
+    { src: 'assets/img/fissuras-04.jpg' },
+    { src: 'assets/img/fissuras-05.jpg' }
+  ],
+  'crack:atravessa': [],
+  'crack:reaparece': []
 };
 </script>
 <script>
