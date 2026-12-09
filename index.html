@@ -264,25 +264,6 @@ table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
 .phone{font:600 1.4rem var(--f-mono);color:var(--ink)}
 @media (max-width:640px){.who{grid-template-columns:1fr}}
 
-/* Vídeo */
-.vslot{display:flex;gap:12px;align-items:center;margin:24px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:6px;font-size:.9rem;color:var(--ink3);max-width:68ch}
-.vslot svg{flex:none}
-.vthumb{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vthumb .play{position:absolute;width:54px;height:54px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
-.vthumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font:500 .74rem var(--f-mono);padding:2px 6px;border-radius:3px}
-.vthumb.ph{background:var(--surface2)}
-.vbox{margin:26px 0;max-width:720px}
-.vbox .card{width:100%;text-align:left;cursor:pointer;font:inherit}
-.vbox h2{font-size:1.1rem;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink3);margin-bottom:10px}
-.vmodal{position:fixed;inset:0;z-index:200;background:rgba(10,12,14,.82);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.vmodal-in{width:min(960px,100%);background:var(--surface);border-radius:8px;overflow:hidden;max-height:100%;display:flex;flex-direction:column}
-.vmodal-player{aspect-ratio:16/9;background:#000}
-.vmodal-player video,.vmodal-player iframe{width:100%;height:100%;border:0;display:block}
-.vmodal-meta{padding:14px 18px;overflow:auto}
-.vmodal-meta h3{margin-bottom:4px}
-.vmodal-meta p{margin:0 0 .6em;font-size:.95rem;color:var(--ink2)}
-.vmodal-x{display:flex;justify-content:flex-end;padding:6px 8px 0}
 .empty{padding:28px;border:1.5px dashed var(--line);border-radius:8px;background:var(--surface);max-width:680px}
 .empty h3{font-size:1.25rem}
 .empty p{color:var(--ink2)}
@@ -683,55 +664,6 @@ window.GLOSSARY = [
 </script>
 <script>
 /* ============================================================
-   BIBLIOTECA DE VÍDEOS — o único arquivo que você edita para publicar vídeos.
-
-   COMO ADICIONAR UM VÍDEO
-   1. Copie um bloco de exemplo (comentado abaixo) para dentro da lista VIDEOS.
-   2. Preencha os campos. Salve. Pronto: o vídeo aparece na página "Vídeos",
-      no capítulo indicado em "chapter" e na manifestação indicada em "manifest".
-
-   CAMPOS
-   id        identificador único, sem espaços (ex.: 'o-que-sao-fissuras')
-   title     título
-   desc      descrição curta
-   type      'file'    = arquivo de vídeo hospedado com o site (.mp4). src: 'assets/video/nome.mp4'
-             'youtube' = vídeo do YouTube. src: apenas o código (ex.: 'dQw4w9WgXcQ')
-             'vimeo'   = vídeo do Vimeo.   src: apenas o número
-   src       conforme o type acima
-   thumb     (opcional) imagem de capa: 'assets/video/capa.jpg'
-   category  uma das chaves: fissuras, eflorescencias, umidade, corrosao, deterioracao, seguranca
-   chapter   número do capítulo relacionado (1 a 9)
-   manifest  (opcional) id da manifestação: fissuras, eflorescencia, desplacamento,
-             armadura-exposta, ferrugem, infiltracao, deformacao, segregacao
-   date      data de publicação, 'AAAA-MM-DD'
-   duration  (opcional) texto, ex.: '4:32'
-
-   EXEMPLO (remova o comentário e troque os dados reais; não publique exemplos fictícios):
-   {
-     id: 'o-que-sao-fissuras',
-     title: 'O que são fissuras e como observá-las',
-     desc: 'Como surgem e o que olhar antes de chamar um profissional.',
-     type: 'file', src: 'assets/video/fissuras.mp4', thumb: 'assets/video/fissuras.jpg',
-     category: 'fissuras', chapter: 2, manifest: 'fissuras',
-     date: '2026-12-01', duration: '4:32'
-   },
-   ============================================================ */
-window.VIDEO_CATEGORIES = [
-  { id: 'fissuras', nome: 'Fissuras' },
-  { id: 'eflorescencias', nome: 'Eflorescências' },
-  { id: 'umidade', nome: 'Umidade' },
-  { id: 'corrosao', nome: 'Corrosão' },
-  { id: 'deterioracao', nome: 'Deterioração' },
-  { id: 'seguranca', nome: 'Segurança estrutural' }
-];
-
-window.VIDEOS = [
-  // Nenhum vídeo publicado ainda.
-];
-
-</script>
-<script>
-/* ============================================================
    FOTOS — onde você coloca as fotografias da biblioteca visual.
 
    COMO ADICIONAR UMA FOTO
@@ -923,7 +855,6 @@ window.CHAPTERS = [
     n: 2, slug: 'cap-2', short: 'Fissuras, trincas e rachaduras', title: 'Fissuras, trincas e rachaduras',
     lead: 'As linhas no concreto são o sinal mais comum e o mais confundido. Aprenda a observá-las antes de tirar conclusões.',
     desc: 'Diferença entre fissura, trinca e rachadura e como observar cada tipo: vertical, horizontal, diagonal, em lajes, em alvenaria e que reaparecem.',
-    video: 'fissuras',
     sections: [
       { h: 'Fissura, trinca ou rachadura?', blocks: [
         { t: 'p', x: 'Os três nomes descrevem aberturas em paredes e elementos de concreto. Em geral, **fissura** é usado para as mais finas, **trinca** para as intermediárias e **rachadura** para as mais largas. Os limites entre esses nomes variam entre autores e normas, e a palavra usada **não define a gravidade**.' },
@@ -969,7 +900,6 @@ window.CHAPTERS = [
     n: 3, slug: 'cap-3', short: 'Eflorescências', title: 'Eflorescências',
     lead: 'A mancha branca que aparece, some e volta. O que é, de onde vem e quando merece investigação.',
     desc: 'O que é eflorescência (salitre), por que depósitos brancos aparecem no concreto e na alvenaria, como diferenciar de mofo e quando investigar.',
-    video: 'eflorescencias',
     sections: [
       { h: 'O que é eflorescência', blocks: [
         { t: 'p', x: '**Eflorescência** é um depósito esbranquiçado, em pó, em crosta ou em manchas, que aparece na superfície do concreto, da argamassa ou de tijolos. Popularmente é chamada de **salitre**.' },
@@ -1006,7 +936,6 @@ window.CHAPTERS = [
     n: 4, slug: 'cap-4', short: 'Umidade e infiltrações', title: 'Umidade e infiltrações',
     lead: 'A água é a principal aliada dos problemas do concreto. Entender de onde ela vem é metade da solução.',
     desc: 'Origens da umidade e das infiltrações em construções de concreto, por que a mancha pode aparecer longe da origem e o que fazer.',
-    video: 'umidade',
     sections: [
       { h: 'Por que a umidade importa para o concreto', blocks: [
         { t: 'p', x: 'O concreto é poroso. A água circula por seus poros e por fissuras e, quando chega à armadura, ajuda a causar corrosão. Também leva sais à superfície (eflorescência) e favorece mofo. Resolver a umidade costuma ser o primeiro passo para tratar vários outros sinais.' }
@@ -1041,7 +970,6 @@ window.CHAPTERS = [
     n: 5, slug: 'cap-5', short: 'Corrosão das armaduras', title: 'Corrosão das armaduras',
     lead: 'O que acontece quando o aço que está dentro do concreto começa a enferrujar, e por que isso merece avaliação profissional.',
     desc: 'Como e por que o aço dentro do concreto enferruja, por que o concreto fissura e solta, e por que armadura exposta merece avaliação profissional.',
-    video: 'corrosao',
     sections: [
       { h: 'Armadura: o aço dentro do concreto', blocks: [
         { t: 'p', x: 'A **armadura** é o conjunto de barras de aço que ficam dentro do concreto. Ela resiste a esforços de tração e garante que a peça trabalhe como foi projetada.' },
@@ -1079,7 +1007,6 @@ window.CHAPTERS = [
     n: 6, slug: 'cap-6', short: 'Desplacamento e deterioração', title: 'Desplacamento e deterioração do concreto',
     lead: 'Quando o concreto se solta, há risco de queda. Entenda os sinais e como se proteger.',
     desc: 'Sinais de concreto soltando ou deteriorado, partes ocas, armadura visível, segregação, e como se proteger e isolar a área.',
-    video: 'deterioracao',
     sections: [
       { h: 'Sinais de deterioração', blocks: [
         { t: 'ul', items: [
@@ -1111,7 +1038,6 @@ window.CHAPTERS = [
     n: 7, slug: 'cap-7', short: 'Deformações estruturais', title: 'Deformações estruturais',
     lead: 'Quando algo parece torto, curvado ou fora do lugar. Nem tudo é grave, mas alguns sinais pedem pressa.',
     desc: 'O que são deformações estruturais, como reconhecer laje com barriga ou viga deformada e quais situações exigem avaliação urgente.',
-    video: 'seguranca',
     sections: [
       { h: 'O que é deformação', blocks: [
         { t: 'p', x: 'Toda estrutura se deforma um pouco quando recebe carga. Isso é previsto em projeto. A **flecha** é a deformação para baixo de uma viga ou laje. O que importa é se a deformação está dentro do esperado, e **isso só um profissional pode avaliar**.' },
@@ -1158,7 +1084,6 @@ window.CHAPTERS = [
     n: 9, slug: 'cap-9', short: 'Como proceder e quem procurar', title: 'Como proceder e quem procurar',
     lead: 'O que você pode fazer, o que não deve fazer sozinho e quem chamar.',
     desc: 'Posso consertar sozinho? Quem procurar para avaliar problemas no concreto, o que são ART e RRT e como escolher um profissional.',
-    video: 'seguranca',
     sections: [
       { h: 'Posso consertar sozinho?', blocks: [
         { t: 'diy' },
@@ -1421,7 +1346,6 @@ window.DG = (function () {
   const PH = window.PHOTOS || {};
   LIB.forEach(m => { if (PH[m.id] && PH[m.id].length) m.photos = (m.photos || []).concat(PH[m.id]); });
   CR.forEach(c => { const k = 'crack:' + c.id; if (PH[k] && PH[k].length) c.photos = (c.photos || []).concat(PH[k]); });
-  const VIDEOS = window.VIDEOS || [], VCATS = window.VIDEO_CATEGORIES || [];
   const SITE = 'Manual das Patologias do Concreto';
   const libById = id => LIB.find(x => x.id === id);
 
@@ -1432,8 +1356,6 @@ window.DG = (function () {
     danger: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7v6M12 16v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     ok: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     tip: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    film: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
-    play: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#17120e"/></svg>'
   };
   const LV = { 1: 'Observar', 2: 'Avaliação profissional', 3: 'Atenção urgente' };
   const chip = n => `<span class="lvl l${n}"><b>Nível ${n}</b> ${LV[n]}</span>`;
@@ -1487,34 +1409,6 @@ window.DG = (function () {
     return `<dl class="gl">${items.map(g => `<div id="gl-${norm(g.t).replace(/ /g, '-')}"><dt>${g.t}</dt><dd>${g.d}</dd></div>`).join('')}</dl>`;
   }
 
-  /* ---------- Vídeos ---------- */
-  const vById = id => VIDEOS.find(v => v.id === id);
-  const catName = id => (VCATS.find(c => c.id === id) || {}).nome || id;
-  function vCard(v) {
-    const thumb = v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : '';
-    return `<button type="button" class="card" data-video="${esc(v.id)}"><div class="vthumb${v.thumb ? '' : ' ph'}">${thumb}<span class="play">${ICON.play}</span>${v.duration ? `<span class="dur">${esc(v.duration)}</span>` : ''}</div><div class="card-b"><span class="mono" style="color:var(--accent-ink)">${esc(catName(v.category)).toUpperCase()}</span><h3>${esc(v.title)}</h3><p>${esc(v.desc || '')}</p><span class="card-go">Assistir →</span></div></button>`;
-  }
-  function videoSlotFor(filter, label) {
-    const list = VIDEOS.filter(filter);
-    if (list.length) return `<div class="vbox"><h2>Aprenda também em vídeo</h2>${list.map(vCard).join('')}</div>`;
-    return `<div class="vslot">${ICON.film}<span>${label || 'Este assunto contará com vídeo explicativo em breve. O conteúdo escrito abaixo está completo.'}</span></div>`;
-  }
-  function openVideo(id) {
-    const v = vById(id); if (!v) return;
-    closeVideo();
-    let player;
-    if (v.type === 'youtube') player = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.src)}" title="${esc(v.title)}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    else if (v.type === 'vimeo') player = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(v.src)}" title="${esc(v.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    else player = `<video controls preload="metadata" ${v.thumb ? `poster="${esc(v.thumb)}"` : ''} src="${esc(v.src)}">Seu navegador não reproduz este vídeo.</video>`;
-    const m = document.createElement('div');
-    m.className = 'vmodal'; m.id = 'vmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', v.title);
-    m.innerHTML = `<div class="vmodal-in"><div class="vmodal-x"><button type="button" class="btn sm" data-close-video>Fechar ✕</button></div><div class="vmodal-player">${player}</div><div class="vmodal-meta"><h3>${esc(v.title)}</h3><p>${esc(v.desc || '')}</p><p class="mono">${esc(catName(v.category))}${v.duration ? ' · ' + esc(v.duration) : ''}${v.date ? ' · ' + esc(v.date) : ''}</p>${v.chapter ? `<a href="#cap-${v.chapter}" data-close-video>Ler o capítulo ${v.chapter} →</a>` : ''}</div></div>`;
-    document.body.appendChild(m);
-    m._prev = document.activeElement;
-    $('[data-close-video]', m).focus();
-  }
-  function closeVideo() { const m = $('#vmodal'); if (m) { const p = m._prev; m.remove(); if (p && p.focus) p.focus(); } }
-
   /* ---------- Busca ---------- */
   const STOP = new Set('de do da dos das no na nos nas em a o e os as um uma uns umas com que para por meu minha meus minhas tem esta esse essa isso ao aos se foi ser ha mais muito'.split(' '));
   const SYN = {
@@ -1547,7 +1441,6 @@ window.DG = (function () {
     LIB.forEach(m => INDEX.push({ kind: 'Manifestação', title: m.nome, sub: m.short, url: '#manifestacao-' + m.id, text: plain([m.ve, m.significa, ...m.causas, ...m.observar, ...m.agora, ...m.evitar, m.quem].join(' ')), kw: m.kw + ' ' + m.nome }));
     CR.forEach(c => INDEX.push({ kind: 'Guia de fissuras', title: c.nome, sub: c.ve, url: '#cap-2', text: plain([c.ve, c.significa, ...c.causas, ...c.observar, c.proximo, c.quem].join(' ')), kw: c.nome }));
     GL.forEach(g => INDEX.push({ kind: 'Glossário', title: g.t, sub: g.d, url: '#cap-10', text: g.d, kw: g.t }));
-    VIDEOS.forEach(v => INDEX.push({ kind: 'Vídeo', title: v.title, sub: v.desc || '', url: '#videos', text: v.desc || '', kw: v.category + ' ' + v.title }));
     INDEX.push({ kind: 'Ferramenta', title: 'O que você encontrou?', sub: 'Responda perguntas simples e receba uma orientação educativa.', url: '#identificar', text: 'identificar triagem ferramenta o que encontrei nivel de atencao', kw: 'identificar triagem ferramenta' });
     INDEX.push({ kind: 'Ferramenta', title: 'Antes de chamar um profissional, registre isso', sub: 'Checklist para fotografar e anotar.', url: '#checklist', text: 'checklist registrar fotografar anotar profissional', kw: 'checklist registro fotos' });
     INDEX.forEach(e => { e.nt = norm(e.title + ' ' + e.sub); e.nk = norm(e.kw); e.nx = norm(e.text); });
@@ -1596,20 +1489,18 @@ window.DG = (function () {
     <section class="sec"><h2>Encontrou um problema? Comece por aqui.</h2>${BL.flow()}<div class="navrow"><a class="btn primary" href="#identificar">Usar a ferramenta “O que você encontrou?”</a><a class="btn" href="#checklist">Registrar antes de chamar um profissional</a></div></section>
     <section class="sec"><h2>Três níveis de atenção</h2><p>Uma triagem educativa para decidir o próximo passo. Não é diagnóstico nem garantia de segurança.</p><div class="three">${window.LEVELS.map(l => `<div class="lcard l${l.n}">${chip(l.n)}<h3>${l.nome}</h3><p>${l.resumo}</p></div>`).join('')}</div><a href="#cap-8">Ler o capítulo 8 →</a></section>
     <section class="sec"><h2>Posso consertar sozinho?</h2><p>Algumas tarefas de manutenção são simples. Outras nunca devem ser feitas sem avaliação profissional. Saiba a diferença.</p><a class="btn" href="#cap-9">Ver o capítulo 9</a></section>
-    <section class="sec"><h2>O manual, capítulo por capítulo</h2><div class="grid">${CH.map(c => `<a class="card" href="#${c.slug}"><div class="card-b"><span class="mono" style="color:var(--accent-ink)">CAPÍTULO ${String(c.n).padStart(2, '0')}</span><h3>${c.title}</h3><p>${c.lead}</p></div></a>`).join('')}</div></section>
-    <section class="sec"><h2>Aprenda também em vídeo</h2>${VIDEOS.length ? `<div class="grid">${VIDEOS.slice(-3).reverse().map(vCard).join('')}</div><a class="btn" href="#videos">Ver todos os vídeos</a>` : `<div class="vslot">${ICON.film}<span>A biblioteca de vídeos educativos está em preparação.</span></div>`}</section>`
+    <section class="sec"><h2>O manual, capítulo por capítulo</h2><div class="grid">${CH.map(c => `<a class="card" href="#${c.slug}"><div class="card-b"><span class="mono" style="color:var(--accent-ink)">CAPÍTULO ${String(c.n).padStart(2, '0')}</span><h3>${c.title}</h3><p>${c.lead}</p></div></a>`).join('')}</div></section>`
   });
 
   function chapterPage(c) {
     const ctx = { n: c.n, fig: 0 };
     const secs = c.sections.map((s, i) => `<section class="sec" id="sec-${i}"><h2>${s.h}</h2>${renderBlocks(s.blocks, ctx)}</section>`);
-    const vid = c.video ? videoSlotFor(v => v.chapter === c.n || v.category === c.video) : '';
     const prev = CH[c.n - 2], next = CH[c.n];
     return {
       title: `Capítulo ${c.n}: ${c.title} · ${SITE}`, desc: c.desc, progress: true,
       html: `<p class="eyebrow">Capítulo ${String(c.n).padStart(2, '0')} de ${CH.length}</p><h1>${c.title}</h1><p class="lead">${c.lead}</p>
         ${c.sections.length > 1 ? `<nav class="toc" aria-label="Neste capítulo">${c.sections.map((s, i) => `<button type="button" class="linklike" data-scroll="sec-${i}">${s.h}</button>`).join('')}</nav>` : ''}
-        ${vid}${secs.join('')}
+        ${secs.join('')}
         <nav class="pager" aria-label="Navegação entre capítulos">${prev ? `<a class="prev" href="#${prev.slug}"><small>← Capítulo anterior</small>${prev.title}</a>` : '<span></span>'}${next ? `<a class="next" href="#${next.slug}"><small>Próximo capítulo →</small>${next.title}</a>` : ''}</nav>
         <p class="foot">Conteúdo educativo. Não substitui inspeção presencial por profissional habilitado.</p>`
     };
@@ -1617,7 +1508,6 @@ window.DG = (function () {
 
   PAGES.manifestacao = id => {
     const m = libById(id); if (!m) return PAGES.naoencontrada();
-    const vids = videoSlotFor(v => v.manifest === m.id, 'Vídeo sobre este assunto em preparação.');
     const photos = m.photos && m.photos.length
       ? `<div class="photos">${m.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt || m.nome)}" loading="lazy"><figcaption>${esc(p.caption || '')}${p.credit ? ' · ' + esc(p.credit) : ''}</figcaption></figure>`).join('')}</div>`
       : `<div class="photoslot">Espaço reservado para fotografias reais desta manifestação.</div>`;
@@ -1638,7 +1528,6 @@ window.DG = (function () {
           <div><h3>O que evitar</h3>${L(m.evitar)}</div>
           <div><h3>Quem procurar</h3><p>${m.quem}</p></div>
         </div>
-        ${vids}
         <div class="navrow"><a class="btn primary" href="#identificar">Descobrir o nível de atenção</a><a class="btn" href="#cap-${m.cap}">Ler o capítulo ${m.cap}</a><a class="btn" href="#checklist">Registrar</a></div>
         <p class="foot">Conteúdo educativo. Não substitui inspeção presencial por profissional habilitado.</p>`
     };
@@ -1649,23 +1538,6 @@ window.DG = (function () {
     html: `<p class="eyebrow">Biblioteca visual</p><h1>Manifestações patológicas</h1><p class="lead">Escolha o que mais se parece com o que você observou. Imagens ajudam a reconhecer padrões, mas não confirmam a causa.</p>
       <div class="grid">${LIB.map(libCard).join('')}</div>`
   });
-
-  PAGES.videos = () => {
-    const filter = (cat, q) => VIDEOS.filter(v => (!cat || v.category === cat) && (!q || norm(v.title + ' ' + (v.desc || '') + ' ' + catName(v.category)).includes(norm(q))));
-    return {
-      title: `Biblioteca de vídeos · ${SITE}`, desc: 'Vídeos educativos sobre fissuras, eflorescências, umidade, corrosão, deterioração e segurança estrutural.', wide: true,
-      html: `<p class="eyebrow">Aprenda também em vídeo</p><h1>Biblioteca de vídeos</h1><p class="lead">Vídeos que complementam o texto do manual. Eles nunca substituem as informações escritas.</p>
-        ${VIDEOS.length ? `<div class="filters"><label class="sr" for="vq">Buscar vídeos</label><input id="vq" type="search" placeholder="Buscar vídeo…"></div><div class="chips" id="vcats"><button type="button" class="chip on" data-vcat="">Todos</button>${VCATS.map(c => `<button type="button" class="chip" data-vcat="${c.id}">${c.nome}</button>`).join('')}</div><div class="grid" id="vlist">${filter('', '').map(vCard).join('')}</div>`
-          : `<div class="empty"><h3>Os primeiros vídeos estão em produção</h3><p>Assim que forem publicados, eles aparecerão aqui, organizados por assunto, e também dentro dos capítulos do manual.</p><div class="chips">${VCATS.map(c => `<span class="chip" style="cursor:default">${c.nome}</span>`).join('')}</div><p style="margin-top:16px;margin-bottom:0">Enquanto isso, todo o conteúdo está disponível em texto nos <a href="#cap-1">capítulos do manual</a>.</p></div>`}`,
-      after() {
-        if (!VIDEOS.length) return;
-        let cat = '', q = '';
-        const upd = () => { const l = filter(cat, q); $('#vlist').innerHTML = l.length ? l.map(vCard).join('') : '<p>Nenhum vídeo encontrado para esse filtro.</p>'; };
-        $('#vq').addEventListener('input', e => { q = e.target.value; upd(); });
-        $('#vcats').addEventListener('click', e => { const b = e.target.closest('[data-vcat]'); if (!b) return; cat = b.dataset.vcat; $$('#vcats .chip').forEach(x => x.classList.toggle('on', x === b)); upd(); });
-      }
-    };
-  };
 
   PAGES.busca = () => ({
     title: `Pesquisar · ${SITE}`, desc: 'Pesquise sintomas, manifestações e termos do manual.',
@@ -1868,18 +1740,17 @@ window.DG = (function () {
     const pad = n => String(n).padStart(2, '0');
     $('#nav').innerHTML = `<h2>Manual</h2><ul><li><a href="#inicio"><span class="n">·</span>Início</a></li></ul>
       <h2>Capítulos</h2><ul>${CH.map(c => `<li><a href="#${c.slug}"><span class="n">${pad(c.n)}</span>${c.short}</a></li>`).join('')}</ul>
-      <h2>Ferramentas</h2><ul><li><a href="#identificar"><span class="n">→</span>O que você encontrou?</a></li><li><a href="#checklist"><span class="n">→</span>Checklist de registro</a></li><li><a href="#biblioteca"><span class="n">→</span>Biblioteca visual</a></li><li><a href="#videos"><span class="n">→</span>Vídeos</a></li><li><a href="#busca"><span class="n">→</span>Pesquisar</a></li></ul>
+      <h2>Ferramentas</h2><ul><li><a href="#identificar"><span class="n">→</span>O que você encontrou?</a></li><li><a href="#checklist"><span class="n">→</span>Checklist de registro</a></li><li><a href="#biblioteca"><span class="n">→</span>Biblioteca visual</a></li><li><a href="#busca"><span class="n">→</span>Pesquisar</a></li></ul>
       <h2>Mais</h2><ul><li><a href="#sobre"><span class="n">i</span>Sobre e avisos</a></li></ul>`;
   }
   function markNav(route) {
-    const hrefs = { inicio: '#inicio', biblioteca: '#biblioteca', identificar: '#identificar', checklist: '#checklist', videos: '#videos', busca: '#busca', sobre: '#sobre' };
+    const hrefs = { inicio: '#inicio', biblioteca: '#biblioteca', identificar: '#identificar', checklist: '#checklist', busca: '#busca', sobre: '#sobre' };
     let target = hrefs[route] || (route.startsWith('cap-') ? '#' + route : route.startsWith('manifestacao-') ? '#biblioteca' : '');
     $$('#nav a').forEach(a => { if (a.getAttribute('href') === target) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
 
   /* ---------- Roteador ---------- */
   function route() {
-    closeVideo();
     let r = (location.hash || '').replace(/^#/, '') || 'inicio';
     let page;
     if (r.startsWith('cap-')) { const c = CH.find(x => x.slug === r); page = c ? chapterPage(c) : PAGES.naoencontrada(); }
@@ -1928,16 +1799,13 @@ window.DG = (function () {
     });
     document.addEventListener('click', e => {
       const q = e.target.closest('[data-q]'); if (q) { lastQuery = q.dataset.q; if (location.hash === '#busca') { e.preventDefault(); route(); } return; }
-      const v = e.target.closest('[data-video]'); if (v) { openVideo(v.dataset.video); return; }
-      if (e.target.closest('[data-close-video]')) { closeVideo(); return; }
-      if (e.target.classList.contains('vmodal')) { closeVideo(); return; }
       const s = e.target.closest('[data-scroll]'); if (s) { const t = document.getElementById(s.dataset.scroll); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
       const t = e.target.closest('[data-t]'); if (t) { toolClick(t); return; }
       const lnk = e.target.closest('a[href^="#"]');
       if (lnk && lnk.getAttribute('href') === (location.hash || '#inicio')) { e.preventDefault(); route(); return; }
       if (e.target.closest('#nav a')) closeMenu();
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVideo(); closeMenu(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); } });
     window.addEventListener('hashchange', route);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
